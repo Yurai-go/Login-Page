@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Union Registry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #0A192F;
+            --cream: #F5F5DC;
+            --camel: #C19A6B;
+            --dark-camel: #A07855;
+            --error: #8B0000;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--navy);
+            font-family: 'Lato', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--navy);
+        }
+
+        .container {
+            background-color: var(--cream);
+            padding: 3rem;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 4px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            text-align: center;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.5rem; color: var(--navy); }
+        .subtitle { font-size: 0.85rem; color: #666; margin-bottom: 2rem; font-style: italic; }
+        .error-text { color: var(--error); font-weight: bold; margin-bottom: 1rem; }
+
+        .btn {
+            width: 100%; padding: 15px; border: none; font-weight: 700; 
+            text-transform: uppercase; letter-spacing: 1px; cursor: pointer; 
+            transition: 0.3s; margin-bottom: 1rem; font-size: 0.9rem;
+        }
+        .btn-primary { background-color: var(--camel); color: var(--navy); }
+        .btn-primary:hover { background-color: var(--dark-camel); }
+        .btn-secondary { background-color: transparent; border: 2px solid var(--navy); color: var(--navy); }
+        .btn-secondary:hover { background-color: var(--navy); color: var(--cream); }
+        
+        .btn-text { 
+            background: none; 
+            border: none; 
+            text-decoration: underline; 
+            color: #666; 
+            font-size: 0.8rem; 
+            cursor: pointer; 
+            margin-top: 10px;
+        }
+        .btn-text:hover { color: var(--camel); }
+
+        .input-group { margin-bottom: 1.2rem; text-align: left; }
+        label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 1px; }
+        input {
+            width: 100%; padding: 10px 0; border: none; border-bottom: 2px solid #ccc;
+            background: transparent; outline: none; font-size: 1rem; color: var(--navy);
+        }
+        input:focus { border-bottom-color: var(--camel); }
+
+        .lincoln-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: var(--navy);
+            margin-bottom: 20px;
+        }
+
+        .view-section { display: none; animation: fadeIn 0.4s ease; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="view-landing" class="view-section active">
+            <h1>Welcome</h1>
+            <p class="subtitle">Select your entry method</p>
+            <button class="btn btn-primary" onclick="showView('view-login')">Log In</button>
+            <button class="btn btn-secondary" onclick="showView('view-register')">Create Account</button>
+        </div>
+
+        <div id="view-login" class="view-section">
+            <h1>Sign In</h1>
+            <p class="subtitle">Enter your credentials</p>
+            <form id="login-form">
+                <input type="hidden" name="action" value="login">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required placeholder="name@example.com">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary">Access Account</button>
+            </form>
+            <button class="btn-text" onclick="showView('view-landing')">Back to Menu</button>
+        </div>
+
+        <div id="view-register" class="view-section">
+            <h1>New Member</h1>
+            <p class="subtitle">Join the registry</p>
+            <form id="register-form">
+                <input type="hidden" name="action" value="register">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" required placeholder="e.g. Yusuf Raihan">
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required placeholder="name@example.com">
+                </div>
+                <div class="input-group">
+                    <label>Set Password</label>
+                    <input type="password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary">Create Membership</button>
+            </form>
+            <button class="btn-text" onclick="showView('view-landing')">Back to Menu</button>
+        </div>
+
+        <div id="view-error" class="view-section">
+            <h1>Access Denied</h1>
+            <p class="subtitle error-text" id="error-message">Credentials not found.</p>
+            <p style="margin-bottom: 20px; font-size: 0.9rem;">How shall we proceed?</p>
+            <button class="btn btn-primary" onclick="showView('view-login')">Try Again</button>
+            <button class="btn btn-secondary" onclick="showView('view-register')">Create New Account</button>
+        </div>
+
+        <div id="view-success" class="view-section">
+            <h1 style="color: #2E8B57; font-size: 1.5rem;">Access Granted</h1>
+            <br>
+            <div id="lincoln-greeting" class="lincoln-quote"></div>
+            <br>
+            <button class="btn btn-primary" onclick="alert('Navigating to Dashboard...')">Enter Dashboard</button>
+            
+            <button class="btn-text" onclick="logout()">Back to Login Page</button>
+        </div>
+
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbxvB3O-WHFLuxXEbycjWVhijoE1Cs-9W9Soy9OAiTZ8AZ0-GzAsphQ1A4KLi5yznTLehg/exec'; 
+
+        function showView(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+        }
+
+        function logout() {
+            showView('view-landing');
+        }
+
+        function generateLincolnGreeting(name) {
+            const greetings = [
+                `"My dear ${name}, it is a profound honor to welcome you to this union."`,
+                `"With malice toward none and charity for all, I welcome you, ${name}."`,
+                `"Four score and seven minutes ago, we awaited your arrival, ${name}. Welcome."`,
+                `"It gives me great pleasure, ${name}, to count you among our noble friends."`
+            ];
+            const quote = greetings[Math.floor(Math.random() * greetings.length)];
+            document.getElementById('lincoln-greeting').innerText = quote;
+        }
+
+        function handleForm(e, form) {
+            e.preventDefault();
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            
+            btn.disabled = true;
+            btn.innerText = "Consulting Ledger...";
+
+            const formData = new FormData(form);
+
+            fetch(scriptURL, { method: 'POST', body: formData })
+                .then(response => response.json())
+                .then(response => {
+                    btn.disabled = false;
+                    btn.innerText = originalText;
+
+                    if (response.result === 'success') {
+                        generateLincolnGreeting(response.payload);
+                        showView('view-success');
+                        form.reset();
+                    } else {
+                        if (form.id === 'login-form') {
+                            document.getElementById('error-message').innerText = response.payload;
+                            showView('view-error');
+                        } else {
+                            alert(response.payload);
+                        }
+                    }
+                })
+                .catch(error => {
+                    btn.disabled = false;
+                    btn.innerText = originalText;
+                    alert("Communication lines are down. Please check your connection.");
+                });
+        }
+
+        document.getElementById('login-form').addEventListener('submit', (e) => handleForm(e, document.getElementById('login-form')));
+        document.getElementById('register-form').addEventListener('submit', (e) => handleForm(e, document.getElementById('register-form')));
+
+    </script>
+</body>
+</html>
